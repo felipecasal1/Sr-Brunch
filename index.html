@@ -56,7 +56,7 @@
 </head>
 <body>
 
-<div class="demo">Demo de propuesta · Menú y precios tomados de su planilla</div>
+<div class="demo">Demo de propuesta · Viandas y precios tomados de su planilla</div>
 
 <header>
   <div class="logo">🥗</div>
@@ -65,11 +65,11 @@
   <div class="info">
     <span class="chip">🛵 Envío a domicilio</span>
     <span class="chip">💸 Descuento en efectivo o transferencia</span>
-    <span class="chip">🌱 Opciones veganas, keto y sin TACC</span>
+    <span class="chip">🌱 Opciones veggie y veganas</span>
   </div>
 </header>
 
-<div class="search"><input id="q" placeholder="Buscá: milanesa, lentejas, sin TACC..." oninput="render()"></div>
+<div class="search"><input id="q" placeholder="Buscá: milanesa, lentejas, pollo..." oninput="render()"></div>
 <nav id="cats"></nav>
 <main id="menu"></main>
 <footer>Elegí lo que querés y te llega el pedido armado por WhatsApp 💬</footer>
@@ -99,7 +99,7 @@
 
 <script>
   // WhatsApp de pedidos (formato internacional, sin + ni espacios)
-  const WHATSAPP = "5493512354962";
+  const WHATSAPP = "5493516620540";
 
   // Cada sección: título, nota opcional y productos [nombre, precio, precioEfectivo (opcional), etiqueta (opcional)]
   // precio null = "Consultar"
@@ -131,51 +131,6 @@
       c("Arrollado de pollo"), c("Suprema de pollo con guarnición"),
       c("Suprema de pollo a la napolitana con guarnición"), c("Wraps de pollo x2"),
       c("Albóndigas de carne con verduras")
-    ]},
-    {cat:"Tartas y ensaladas", items:[
-      ["Tarta (jamón y queso, pollo, berenjena, zucchini o puerro y queso)",7200],
-      ["Ensalada queso azul, jamón crudo, nueces y hojas verdes",10000],
-      ["Ensalada César con palta",10000],
-      ["Ensalada completa (hojas verdes, pollo, jamón, queso, choclo)",10000]
-    ]},
-    {cat:"Sándwiches y empanadas", items:[
-      ["Miga de jamón y queso",3000], ["Miga de palta, tomate y queso",6000],
-      ["Miga de ternera, tomate y huevo",6000], ["Sándwich de milanesa",4500],
-      ["Sándwich jamón y queso",5400,null,"Sin TACC"], ["Sándwich de chipá (jamón y queso)",6000,null,"Sin TACC"],
-      ["Empanada vegetariana",2000], ["Empanada árabe",2000], ["Empanada de jamón y queso",2000],
-      ["Pan bao relleno de verduras",3500]
-    ]},
-    {cat:"Bebidas", items:[
-      ["Levité 500 cc",1800], ["Levité 1,5 L",2700], ["Jugo Estancia Los Naranjos 500 cc",3200],
-      ["Jugo Smudis",2500], ["Kombucha",4500], ["Agua sin gas 500 cc",1800],
-      ["Agua con gas 500 cc",1800], ["Agua sin gas 1,5 L",2400]
-    ]},
-    {cat:"Postres y yogures", items:[
-      ["Nueces confitadas",1000], ["Coco bocados",1500], ["Fra Nui",8000],
-      ["Bañados en chocolate (maní, pasas o almendras)",null],
-      ["Yogur Tregar chico",1300], ["Yogur Tregar grande",2000], ["Yogur Tregar con cereales",1500]
-    ]},
-    {cat:"Desayunos y snacks", items:[
-      ["Budín vegano (banana, naranja o naranja-zanahoria)",1000,null,"Vegano"],
-      ["Galletas proteicas de maní x100 g",3000], ["Galletas proteicas de avena",2000],
-      ["Pepas proteicas",2000], ["Pepas integrales",1200], ["Bizcochitos de arroz",1500],
-      ["Chalitas integrales",1300], ["Granola",1000], ["Copos integrales",1000],
-      ["Copos con azúcar",1000], ["Almohaditas (varios sabores)",1000],
-      ["Tutucas con azúcar",600], ["Tutucas sin azúcar",800],
-      ["Barrita Integra proteica",2500], ["Barrita Integra",2100], ["Barrita Muecas",2000],
-      ["Granolitas",1200], ["Mix de frutos secos",1800], ["Almendras",4500],
-      ["Mix salado",1100], ["Nueces",3200], ["Maní con o sin sal",500]
-    ]},
-    {cat:"Keto", items:[
-      ["Cookies Exquisiteces Lau",9100,null,"Keto"], ["Alfajor de pistacho Club Keto",5000,null,"Keto"],
-      ["Alfajor Sina",2500,null,"Keto"], ["Chalitas de almendra 100 g",2000,null,"Keto"],
-      ["Cookies de almendra (coco o naranja) 100 g",2000,null,"Keto"], ["Kesitas 100 g",3500,null,"Keto"],
-      ["Pan nube x2",3700,null,"Keto"], ["Muffins Nutriwell",2800,null,"Keto"]
-    ]},
-    {cat:"Sin TACC", items:[
-      ["Galletas Smams (varias opciones)",null,null,"Sin TACC"], ["Alfajor Cerro Azul",2000,null,"Sin TACC"],
-      ["Barrita Integra",2200,null,"Sin TACC"], ["Barrita Lulemuu limón",1000,null,"Sin TACC"],
-      ["Barrita Crudda Bar (proteica, vegana)",2300,null,"Sin TACC"]
     ]}
   ];
 
