@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sr. Brunch · Pedí online</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f7f1;--paper:#fff;--ink:#1f2b22;--muted:#6d786f;--green:#2f6b45;--green-l:#e4efe3;--line:#e5e8df;--wa:#25d366;--tag:#fff1d6;--tag-i:#8a5a12}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:100px}
+  .demo{background:var(--green);color:#fff;text-align:center;font-size:12px;padding:6px 10px}
+  header{text-align:center;padding:34px 20px 18px}
+  .logo{width:70px;height:70px;border-radius:50%;background:var(--green-l);margin:0 auto 12px;display:grid;place-items:center;font-size:32px}
+  h1{font-family:Fraunces,serif;font-size:32px;font-weight:700}
+  .sub{color:var(--muted);margin-top:6px;font-size:15px}
+  .info{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+  .search{max-width:560px;margin:18px auto 0;padding:0 16px}
+  .search input{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;font:15px Inter;background:var(--paper)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,247,241,.95);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter;cursor:pointer}
+  nav button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  main{max-width:760px;margin:0 auto;padding:8px 16px}
+  section{margin-top:22px}
+  section h2{font-family:Fraunces,serif;font-size:21px;font-weight:600;margin-bottom:4px}
+  .note{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .item .t{flex:1;min-width:0}
+  .item .n{font-weight:500;font-size:15px;line-height:1.3}
+  .item .p{font-size:14px;color:var(--green);font-weight:600;margin-top:3px}
+  .item .p small{color:var(--muted);font-weight:400}
+  .tag{display:inline-block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--green-l);color:var(--green);padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .qty{display:flex;align-items:center;gap:10px;flex:none}
+  .qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;cursor:pointer;color:var(--ink)}
+  .qty button.add{background:var(--green);border-color:var(--green);color:#fff}
+  .qty span{min-width:14px;text-align:center;font-weight:600}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px;background:var(--paper);border-top:1px solid var(--line);display:none;justify-content:center}
+  .bar.show{display:flex}
+  .bar button{width:100%;max-width:520px;background:var(--wa);color:#fff;border:0;border-radius:14px;padding:16px;font:600 16px Inter;cursor:pointer;display:flex;justify-content:space-between}
+  .sheet{position:fixed;inset:0;background:rgba(31,43,34,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .sheet.show{display:flex}
+  .panel{background:var(--paper);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px 24px;max-height:90vh;overflow:auto}
+  .panel h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:12px}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .total{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:12px 0 4px}
+  .hint{font-size:12px;color:var(--muted);margin-bottom:12px}
+  label{display:block;font-size:13px;font-weight:500;margin:10px 0 5px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter;background:var(--bg);color:var(--ink)}
+  .send{margin-top:18px;width:100%;background:var(--wa);color:#fff;border:0;border-radius:14px;padding:15px;font:600 16px Inter;cursor:pointer}
+  .close{background:none;border:0;color:var(--muted);width:100%;margin-top:10px;padding:8px;font:14px Inter;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 20px}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo de propuesta · Menú y precios tomados de su planilla</div>
+
+<header>
+  <div class="logo">🥗</div>
+  <h1>Sr. Brunch</h1>
+  <p class="sub">Viandas frescas · aptas para freezar y microondas</p>
+  <div class="info">
+    <span class="chip">🛵 Envío a domicilio</span>
+    <span class="chip">💸 Descuento en efectivo o transferencia</span>
+    <span class="chip">🌱 Opciones veganas, keto y sin TACC</span>
+  </div>
+</header>
+
+<div class="search"><input id="q" placeholder="Buscá: milanesa, lentejas, sin TACC..." oninput="render()"></div>
+<nav id="cats"></nav>
+<main id="menu"></main>
+<footer>Elegí lo que querés y te llega el pedido armado por WhatsApp 💬</footer>
+
+<div class="bar" id="bar"><button onclick="openSheet()"><span id="barCount"></span><span id="barTotal"></span></button></div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="panel">
+    <h3>Tu pedido</h3>
+    <div id="lines"></div>
+    <div class="total"><span>Total</span><span id="sumTotal"></span></div>
+    <p class="hint">Las viandas tienen precio menor pagando en efectivo o transferencia. El envío se cotiza según la distancia.</p>
+    <label>Tu nombre</label>
+    <input id="nombre" placeholder="Ej: Martina">
+    <label>Dirección de entrega</label>
+    <input id="dir" placeholder="Ej: Independencia 900, 4° B">
+    <label>¿Para cuándo?</label>
+    <input id="fecha" type="date">
+    <label>Forma de pago</label>
+    <select id="pago"><option>Efectivo</option><option>Transferencia</option><option>Otro medio</option></select>
+    <label>Comentarios (opcional)</label>
+    <textarea id="nota" rows="2" placeholder="Ej: la de buñuelos, sin cebolla"></textarea>
+    <button class="send" onclick="sendWA()">Enviar pedido por WhatsApp</button>
+    <button class="close" onclick="closeSheet()">Seguir mirando</button>
+  </div>
+</div>
+
+<script>
+  // WhatsApp de pedidos (formato internacional, sin + ni espacios)
+  const WHATSAPP = "5493512354962";
+
+  // Cada sección: título, nota opcional y productos [nombre, precio, precioEfectivo (opcional), etiqueta (opcional)]
+  // precio null = "Consultar"
+  const VEG = 6500, VEG_EF = 6300, CAR = 10700, CAR_EF = 10500;
+  const v = (n, tag) => [n, VEG, VEG_EF, tag];
+  const c = n => [n, CAR, CAR_EF];
+
+  const MENU = [
+    {cat:"Viandas veggie", note:"Frescas, aptas para freezar y calentar en microondas.", items:[
+      v("Arroz primavera con verduras y soja o buñuelos"), v("Arroz primavera con empanada china"),
+      v("Arroz yamaní con tofu y soja","Vegano"), v("Berenjenas a la napolitana con guarnición"),
+      v("Buñuelos, empanada china y verduras"), v("Canelones de verdura con salsa"),
+      v("Croquetas de verdura con guarnición"), v("Fideos de arroz con buñuelos o verduras"),
+      v("Fideos de arroz con empanada china"), v("Fideos tirabuzón con soja y verduras"),
+      v("Guiso de lentejas"), v("Lasaña"), v("Milanesa de berenjena con verduras"),
+      v("Milanesa de soja con verduras"), v("Milanesa de zucchini con verduras"),
+      v("Omelette con verduras"), v("Zapallito relleno"), v("Pastel de papa con soja"),
+      v("Ñoquis con bolognesa de soja"), v("Tarta de verduras con guarnición"),
+      v("Terrina de calabaza y acelga con guarnición"), v("Tortilla de calabaza con verduras"),
+      v("Tortilla de papa con verduras"), v("Tortilla verde con guarnición"),
+      v("Zapallito a la napolitana con guarnición")
+    ]},
+    {cat:"Viandas con carne", note:"Carne, pollo o cerdo. Frescas, aptas para freezar.", items:[
+      c("Burger de pollo con guarnición"), c("Burger de carne con guarnición"), c("Ravioles con bolognesa"),
+      c("Carne al horno con guarnición"), c("Cuadril con verduras y arroz"), c("Chop suey de pollo con arroz"),
+      c("Lasaña de pollo"), c("Milanesa de cerdo con guarnición"), c("Milanesa a la napolitana con guarnición"),
+      c("Milanesa de pollo con guarnición"), c("Pastel de carne"), c("Pata muslo con guarnición"),
+      c("Pollo deshuesado a la napolitana con guarnición"), c("Pollo en cubos con verduras"),
+      c("Arrollado de pollo"), c("Suprema de pollo con guarnición"),
+      c("Suprema de pollo a la napolitana con guarnición"), c("Wraps de pollo x2"),
+      c("Albóndigas de carne con verduras")
+    ]},
+    {cat:"Tartas y ensaladas", items:[
+      ["Tarta (jamón y queso, pollo, berenjena, zucchini o puerro y queso)",7200],
+      ["Ensalada queso azul, jamón crudo, nueces y hojas verdes",10000],
+      ["Ensalada César con palta",10000],
+      ["Ensalada completa (hojas verdes, pollo, jamón, queso, choclo)",10000]
+    ]},
+    {cat:"Sándwiches y empanadas", items:[
+      ["Miga de jamón y queso",3000], ["Miga de palta, tomate y queso",6000],
+      ["Miga de ternera, tomate y huevo",6000], ["Sándwich de milanesa",4500],
+      ["Sándwich jamón y queso",5400,null,"Sin TACC"], ["Sándwich de chipá (jamón y queso)",6000,null,"Sin TACC"],
+      ["Empanada vegetariana",2000], ["Empanada árabe",2000], ["Empanada de jamón y queso",2000],
+      ["Pan bao relleno de verduras",3500]
+    ]},
+    {cat:"Bebidas", items:[
+      ["Levité 500 cc",1800], ["Levité 1,5 L",2700], ["Jugo Estancia Los Naranjos 500 cc",3200],
+      ["Jugo Smudis",2500], ["Kombucha",4500], ["Agua sin gas 500 cc",1800],
+      ["Agua con gas 500 cc",1800], ["Agua sin gas 1,5 L",2400]
+    ]},
+    {cat:"Postres y yogures", items:[
+      ["Nueces confitadas",1000], ["Coco bocados",1500], ["Fra Nui",8000],
+      ["Bañados en chocolate (maní, pasas o almendras)",null],
+      ["Yogur Tregar chico",1300], ["Yogur Tregar grande",2000], ["Yogur Tregar con cereales",1500]
+    ]},
+    {cat:"Desayunos y snacks", items:[
+      ["Budín vegano (banana, naranja o naranja-zanahoria)",1000,null,"Vegano"],
+      ["Galletas proteicas de maní x100 g",3000], ["Galletas proteicas de avena",2000],
+      ["Pepas proteicas",2000], ["Pepas integrales",1200], ["Bizcochitos de arroz",1500],
+      ["Chalitas integrales",1300], ["Granola",1000], ["Copos integrales",1000],
+      ["Copos con azúcar",1000], ["Almohaditas (varios sabores)",1000],
+      ["Tutucas con azúcar",600], ["Tutucas sin azúcar",800],
+      ["Barrita Integra proteica",2500], ["Barrita Integra",2100], ["Barrita Muecas",2000],
+      ["Granolitas",1200], ["Mix de frutos secos",1800], ["Almendras",4500],
+      ["Mix salado",1100], ["Nueces",3200], ["Maní con o sin sal",500]
+    ]},
+    {cat:"Keto", items:[
+      ["Cookies Exquisiteces Lau",9100,null,"Keto"], ["Alfajor de pistacho Club Keto",5000,null,"Keto"],
+      ["Alfajor Sina",2500,null,"Keto"], ["Chalitas de almendra 100 g",2000,null,"Keto"],
+      ["Cookies de almendra (coco o naranja) 100 g",2000,null,"Keto"], ["Kesitas 100 g",3500,null,"Keto"],
+      ["Pan nube x2",3700,null,"Keto"], ["Muffins Nutriwell",2800,null,"Keto"]
+    ]},
+    {cat:"Sin TACC", items:[
+      ["Galletas Smams (varias opciones)",null,null,"Sin TACC"], ["Alfajor Cerro Azul",2000,null,"Sin TACC"],
+      ["Barrita Integra",2200,null,"Sin TACC"], ["Barrita Lulemuu limón",1000,null,"Sin TACC"],
+      ["Barrita Crudda Bar (proteica, vegana)",2300,null,"Sin TACC"]
+    ]}
+  ];
+
+  // Normalizar a objetos con id único
+  let uid = 0;
+  MENU.forEach(s => s.items = s.items.map(([name, price, cash, tag]) => ({id: ++uid, name, price, cash, tag})));
+  const ALL = MENU.flatMap(s => s.items);
+
+  const cart = {};
+  let current = "Todo";
+  const fmt = n => "$" + n.toLocaleString("es-AR");
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  function renderCats(){
+    const cats = ["Todo", ...MENU.map(s => s.cat)];
+    document.getElementById("cats").innerHTML = cats.map(c =>
+      `<button class="${c===current?'on':''}" onclick="current='${c}';renderCats();render()">${c}</button>`).join("");
+  }
+
+  function itemHTML(p){
+    const price = p.price == null ? `<span style="color:var(--muted)">Consultar</span>`
+      : `${fmt(p.price)}${p.cash ? ` <small>· ${fmt(p.cash)} efectivo/transf.</small>` : ""}`;
+    const qty = p.price == null ? "" : `<div class="qty">
+        ${cart[p.id] ? `<button onclick="change(${p.id},-1)">−</button><span>${cart[p.id]}</span>` : ""}
+        <button class="add" onclick="change(${p.id},1)">+</button></div>`;
+    return `<div class="item"><div class="t"><div class="n">${p.name}${p.tag ? `<span class="tag">${p.tag}</span>` : ""}</div>
+      <div class="p">${price}</div></div>${qty}</div>`;
+  }
+
+  function render(){
+    const q = norm(document.getElementById("q").value.trim());
+    const html = MENU.filter(s => current==="Todo" || s.cat===current).map(s => {
+      const items = s.items.filter(p => !q || norm(p.name + " " + (p.tag||"") + " " + s.cat).includes(q));
+      if (!items.length) return "";
+      return `<section><h2>${s.cat}</h2>${s.note ? `<p class="note">${s.note}</p>` : ""}${items.map(itemHTML).join("")}</section>`;
+    }).join("");
+    document.getElementById("menu").innerHTML = html || `<p class="empty">No encontramos "${document.getElementById("q").value}" 🤔</p>`;
+  }
+
+  function change(id, d){
+    cart[id] = (cart[id] || 0) + d;
+    if (cart[id] <= 0) delete cart[id];
+    render(); renderBar();
+  }
+
+  function totals(){
+    let count = 0, sum = 0, sumCash = 0;
+    for (const id in cart){
+      const p = ALL.find(x => x.id == id);
+      count += cart[id]; sum += p.price * cart[id]; sumCash += (p.cash || p.price) * cart[id];
+    }
+    return {count, sum, sumCash};
+  }
+
+  function renderBar(){
+    const {count, sum} = totals();
+    document.getElementById("bar").classList.toggle("show", count > 0);
+    document.getElementById("barCount").textContent = `Ver pedido (${count})`;
+    document.getElementById("barTotal").textContent = fmt(sum);
+  }
+
+  function openSheet(){
+    document.getElementById("lines").innerHTML = Object.keys(cart).map(id => {
+      const p = ALL.find(x => x.id == id);
+      return `<div class="line"><span>${cart[id]} × ${p.name}</span><span>${fmt(p.price*cart[id])}</span></div>`;
+    }).join("");
+    const t = totals();
+    document.getElementById("sumTotal").innerHTML = t.sumCash < t.sum
+      ? `${fmt(t.sum)} <small style="font-weight:500;color:var(--green)">(${fmt(t.sumCash)} efectivo/transf.)</small>` : fmt(t.sum);
+    document.getElementById("sheet").classList.add("show");
+  }
+  function closeSheet(){ document.getElementById("sheet").classList.remove("show"); }
+
+  function sendWA(){
+    const val = id => document.getElementById(id).value.trim();
+    const pago = val("pago"), t = totals();
+    const efectivo = pago === "Efectivo" || pago === "Transferencia";
+    let msg = `¡Hola Sr. Brunch! Quiero hacer un pedido 🥗\n\n`;
+    for (const id in cart){
+      const p = ALL.find(x => x.id == id);
+      const unit = efectivo && p.cash ? p.cash : p.price;
+      msg += `• ${cart[id]} × ${p.name} (${fmt(unit*cart[id])})\n`;
+    }
+    msg += `\n*Total: ${fmt(efectivo ? t.sumCash : t.sum)}* + envío\n`;
+    if (val("nombre")) msg += `\nNombre: ${val("nombre")}`;
+    if (val("dir")) msg += `\nDirección: ${val("dir")}`;
+    if (val("fecha")) msg += `\nPara el: ${val("fecha").split("-").reverse().join("/")}`;
+    msg += `\nPago: ${pago}`;
+    if (val("nota")) msg += `\nComentarios: ${val("nota")}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  renderCats(); render();
+</script>
+</body>
+</html>
